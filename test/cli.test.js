@@ -130,12 +130,21 @@ test('an error for one of several sites is included in the array and exits 0', f
     assert.equal(run.stdout, '[' + info('kyledrake') + ',' + error + ']\n');
 });
 
-test('a numeric site name is dropped, so your own site is fetched instead', function () {
-    var run = runCli(['1234'], { credentials: CREDENTIALS, defaultBody: info('alice') });
+test('looks up numeric site names exactly as typed', function () {
+    var run = runCli(['1234', '007'], {
+        credentials: CREDENTIALS,
+        responses: {
+            '/api/info?sitename=1234': info('1234'),
+            '/api/info?sitename=007': info('007')
+        }
+    });
 
     assert.equal(run.status, 0);
-    assert.deepEqual(run.requests.map(function (r) { return r.path; }), ['/api/info']);
-    assert.equal(run.stdout, '[' + info('alice') + ']\n');
+    assert.deepEqual(
+        run.requests.map(function (r) { return r.path; }),
+        ['/api/info?sitename=1234', '/api/info?sitename=007']
+    );
+    assert.equal(run.stdout, '[' + info('1234') + ',' + info('007') + ']\n');
 });
 
 test('a prompt failure escapes the try/catch and crashes with an uncaught exception', function () {
