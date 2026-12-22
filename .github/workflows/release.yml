@@ -16,6 +16,9 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Waits for a required reviewer to approve before running. Must match
+    # the environment named in npm's trusted publisher settings, if one is set.
+    environment: npm
     steps:
       - uses: actions/checkout@v7
         with:
