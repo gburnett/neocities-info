@@ -1,8 +1,9 @@
 name: Release
 
-# Publishing a GitHub Release (tag vX.Y.Z) publishes that version to npm.
-# Authentication is npm trusted publishing (OIDC): no npm token is stored in
-# the repo. npm adds provenance attestations automatically.
+# Publishing a GitHub Release (tag vX.Y.Z) stages that version on npm. It
+# is not installable until a maintainer runs `npm stage approve <id>`, which
+# requires npm 2FA. Authentication is npm trusted publishing (OIDC): no npm
+# token is stored in the repo. npm adds provenance attestations automatically.
 
 on:
   release:
@@ -24,7 +25,7 @@ jobs:
         with:
           show-progress: false
 
-      # Trusted publishing needs npm 11.5.1 or later. The Node version in
+      # Staged publishing needs npm 11.15.0 or later. The Node version in
       # .tool-versions comes with a newer npm.
       - uses: actions/setup-node@v7
         with:
@@ -54,5 +55,5 @@ jobs:
             exit 1
           fi
 
-      - name: Publish
-        run: npm publish
+      - name: Stage for approval
+        run: npm stage publish
