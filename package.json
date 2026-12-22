@@ -2,10 +2,9 @@
     "name": "neocities-info",
     "version": "0.1.1",
     "description": "Retrieve neocities information for a site",
-    "main": "lib/index.js",
     "dependencies": {
         "async": "^3.2.6",
-        "minimist": "^1.1.0",
+        "minimist": "^1.2.8",
         "neocities": "^0.0.3",
         "prompt": "^1.3.0"
     },
@@ -22,16 +21,21 @@
     ],
     "author": "gburnett",
     "license": "MIT",
-    "preferGlobal": true,
     "bin": {
         "neocities-info": "lib/index.js"
     },
     "repository": {
         "type": "git",
-        "url": "git://github.com/gburnett/neocities-info"
+        "url": "git+https://github.com/gburnett/neocities-info.git"
     },
     "bugs": {
         "url": "https://github.com/gburnett/neocities-info/issues"
     },
-    "homepage": "https://github.com/gburnett/neocities-info"
+    "homepage": "https://github.com/gburnett/neocities-info",
+    "files": [
+        "lib"
+    ],
+    "engines": {
+        "node": ">=22"
+    }
 }
