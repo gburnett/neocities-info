@@ -1,0 +1,55 @@
+name: Release
+
+# Publishing a GitHub Release (tag vX.Y.Z) publishes that version to npm.
+# Authentication is npm trusted publishing (OIDC): no npm token is stored in
+# the repo. npm adds provenance attestations automatically.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write # needed for trusted publishing
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          show-progress: false
+
+      # Trusted publishing needs npm 11.5.1 or later. The Node version in
+      # .tool-versions comes with a newer npm.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .tool-versions
+          registry-url: https://registry.npmjs.org
+
+      - name: Install
+        run: npm ci --loglevel=error --no-audit --no-fund
+
+      - name: Lint
+        run: npm run --silent lint
+
+      - name: Test
+        run: npm test --silent
+        env:
+          NODE_OPTIONS: --test-reporter=dot
+
+      # Stop a release tagged v1.2.3 from publishing whatever version
+      # package.json happens to say.
+      - name: Check tag matches package.json version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          expected="v$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$expected" ]; then
+            echo "::error::Release tag $TAG does not match package.json ($expected)"
+            exit 1
+          fi
+
+      - name: Publish
+        run: npm publish
