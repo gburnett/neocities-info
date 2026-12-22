@@ -1,6 +1,6 @@
 {
     "name": "neocities-info",
-    "version": "0.1.1",
+    "version": "1.0.0",
     "description": "Retrieve neocities information for a site",
     "dependencies": {
         "async": "^3.2.6",
